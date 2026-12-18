@@ -1,0 +1,26 @@
+public class Solution {
+    public long MinimumCost(int[] nums, int[] cost, int k) {
+        var n = nums.Length;
+        var s = new long[n + 1];
+        var c = new long[n + 1];
+
+        for (int i = 0; i < n; ++i) {
+            s[i + 1] = s[i] + nums[i];
+            c[i + 1] = c[i] + cost[i];
+        }
+
+        var f = new long[n + 1];
+        Array.Fill(f, long.MaxValue);
+        f[0] = 0;
+        
+        for (int i = 1; i <= n; ++i) {
+            for (int j = 0; j < i; ++j) {
+                long val =
+                    f[j] + s[i] * (c[i] - c[j]) + (long)k * (c[n] - c[j]);
+                f[i] = Math.Min(f[i], val);
+            }
+        }
+
+        return f[n];
+    }
+}
